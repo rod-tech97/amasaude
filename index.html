@@ -52,22 +52,17 @@
 
   .menu-botao {
     width: 100%;
-    display: flex; align-items: center; justify-content: space-between;
+    margin: 0; text-align: center;
     padding: 18px 20px;
     font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .5px;
     text-transform: uppercase;
     color: #fff;
     background: var(--cor-principal);
     border: 0; border-radius: 14px;
-    cursor: pointer;
   }
-  .menu-botao:hover { background: var(--cor-principal-escura); }
-  .menu-botao:focus-visible, .acao:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-  .seta { transition: transform .2s; font-size: 14px; }
-  .menu-botao[aria-expanded="true"] .seta { transform: rotate(180deg); }
+  .acao:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
 
   #unidades { margin-top: 14px; display: grid; gap: 14px; }
-  #unidades[hidden] { display: none; }
 
   .unidade {
     background: var(--cor-cartao);
@@ -88,7 +83,7 @@
     font-size: 13px;
   }
   .unidade-corpo { padding: 16px; }
-  .unidade h2 { font-size: 18px; margin: 0 0 6px; color: var(--cor-destaque-escura); }
+  .unidade h3 { font-size: 18px; margin: 0 0 6px; color: var(--cor-destaque-escura); }
   .unidade address { font-style: normal; color: var(--cor-texto-suave); font-size: 15px; margin-bottom: 4px; }
   .telefone { font-size: 15px; font-weight: 600; margin: 0 0 14px; }
   .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -113,10 +108,8 @@
     <h1>AMA Saúde: Consultas e Exames</h1>
   </header>
 
-  <button class="menu-botao" id="botao-unidades" aria-expanded="false" aria-controls="unidades">
-    <span>Nossas unidades</span><span class="seta" aria-hidden="true">▼</span>
-  </button>
-  <div id="unidades" hidden></div>
+  <h2 class="menu-botao">Nossas unidades</h2>
+  <div id="unidades"></div>
 
   <footer>© AMA Saúde</footer>
 </main>
@@ -174,7 +167,7 @@
       cartao.append(el("div", { class: "sem-foto" }, "Foto da fachada em breve"));
     }
     const corpo = el("div", { class: "unidade-corpo" });
-    corpo.append(el("h2", null, u.nome));
+    corpo.append(el("h3", null, u.nome));
     corpo.append(el("address", null, u.endereco));
     corpo.append(el("p", { class: "telefone" }, formatarTelefone(u.telefone)));
 
@@ -193,12 +186,6 @@
     lista.append(cartao);
   }
 
-  const botao = document.getElementById("botao-unidades");
-  botao.addEventListener("click", () => {
-    const abrir = lista.hidden;
-    lista.hidden = !abrir;
-    botao.setAttribute("aria-expanded", String(abrir));
-  });
 </script>
 </body>
 </html>
