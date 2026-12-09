@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AMA Saúde</title>
+<meta name="description" content="AMA Saúde: endereços e contatos das nossas unidades.">
+<meta property="og:title" content="AMA Saúde">
+<meta property="og:description" content="Endereços e contatos das nossas unidades.">
+<meta name="theme-color" content="#0db4b4">
+<link rel="icon" href="fotos/logo.webp">
+<style>
+  :root {
+    /* Cores do logotipo: azul e verde-água */
+    --cor-principal: #335edf;
+    --cor-principal-escura: #2749b8;
+    --cor-destaque: #0db4b4;
+    --cor-destaque-escura: #087f80;
+    --cor-fundo: #ffffff;
+    --cor-cartao: #ffffff;
+    --cor-texto: #1b2540;
+    --cor-texto-suave: #5a6478;
+    --cor-borda: #d5eeee;
+    --whatsapp: #128c4b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.45;
+  }
+  main {
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 40px 16px 32px;
+  }
+  header { text-align: center; margin-bottom: 28px; }
+  .logo {
+    position: relative; overflow: hidden; /* corta a sobra branca da imagem */
+    width: 260px; max-width: 80%;
+    aspect-ratio: 3 / 2;
+    margin: 0 auto;
+  }
+  .logo img {
+    position: absolute; top: 50%; left: 50%;
+    width: 160%; height: auto;
+    transform: translate(-50%, -50%);
+  }
+  h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); margin: 0; }
+
+  .menu-botao {
+    width: 100%;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 20px;
+    font: inherit; font-size: 16px; font-weight: 700; letter-spacing: .5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: var(--cor-principal);
+    border: 0; border-radius: 14px;
+    cursor: pointer;
+  }
+  .menu-botao:hover { background: var(--cor-principal-escura); }
+  .menu-botao:focus-visible, .acao:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+  .seta { transition: transform .2s; font-size: 14px; }
+  .menu-botao[aria-expanded="true"] .seta { transform: rotate(180deg); }
+
+  #unidades { margin-top: 14px; display: grid; gap: 14px; }
+  #unidades[hidden] { display: none; }
+
+  .unidade {
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(13, 180, 180, .12);
+  }
+  .fachada {
+    width: 100%; aspect-ratio: 1 / 1;
+    object-fit: cover; display: block;
+    background: #cfdedb;
+  }
+  .sem-foto {
+    aspect-ratio: 16 / 9;
+    display: grid; place-items: center;
+    background: #e3f6f6; color: var(--cor-destaque-escura);
+    font-size: 13px;
+  }
+  .unidade-corpo { padding: 16px; }
+  .unidade h2 { font-size: 18px; margin: 0 0 6px; color: var(--cor-destaque-escura); }
+  .unidade address { font-style: normal; color: var(--cor-texto-suave); font-size: 15px; margin-bottom: 4px; }
+  .telefone { font-size: 15px; font-weight: 600; margin: 0 0 14px; }
+  .acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .acao {
+    display: block; text-align: center;
+    padding: 12px 8px;
+    border-radius: 10px;
+    font-size: 15px; font-weight: 600;
+    text-decoration: none;
+    border: 1px solid var(--cor-principal);
+    color: var(--cor-principal);
+    background: #fff;
+  }
+  .acao.whatsapp { background: var(--whatsapp); border-color: var(--whatsapp); color: #fff; grid-column: 1 / -1; }
+  footer { text-align: center; margin-top: 28px; font-size: 13px; color: var(--cor-texto-suave); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo"><img src="fotos/logo.webp" alt="" width="2000" height="1414"></div>
+    <h1>AMA Saúde: Consultas e Exames</h1>
+  </header>
+
+  <button class="menu-botao" id="botao-unidades" aria-expanded="false" aria-controls="unidades">
+    <span>Nossas unidades</span><span class="seta" aria-hidden="true">▼</span>
+  </button>
+  <div id="unidades" hidden></div>
+
+  <footer>© AMA Saúde</footer>
+</main>
+
+<script>
+  // ====== EDITE AQUI AS UNIDADES ======
+  // telefone: só números com DDD. whatsapp: true se o número atende no WhatsApp.
+  // mensagem: texto que já vem escrito quando a pessoa abre o WhatsApp por esta unidade.
+  // foto: caminho da imagem da fachada (ex.: "fotos/centro.jpg") ou "" se ainda não tiver.
+  const UNIDADES = [
+    {
+      nome: "Unidade 1 - Jardim Pérola II",
+      mensagem: "Olá! Gostaria de atendimento na AMA Saúde, Unidade 1 - Jardim Pérola II (Águas Lindas de Goiás - GO).",
+      endereco: "Quadra 76, Lote 01 - Jardim Pérola II, Águas Lindas de Goiás - GO",
+      telefone: "61991226045",
+      whatsapp: true,
+      foto: "fotos/unidade-1.jpg",
+      posicaoFoto: "50% 27%" // qual parte da foto aparece (horizontal vertical)
+    },
+    {
+      nome: "Unidade 2 - Brasília",
+      mensagem: "Olá! Gostaria de atendimento na AMA Saúde, Unidade 2 - Brasília (DF).",
+      endereco: "SHSN Chácara 01, Conjunto A, Lote 01 - Brasília - DF",
+      telefone: "61991226045",
+      whatsapp: true,
+      foto: "fotos/unidade-2.jpg",
+      posicaoFoto: "50% 20%"
+    }
+  ];
+  // ====================================
+
+  function formatarTelefone(n) {
+    if (n.length === 11) return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+    if (n.length === 10) return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+    return n;
+  }
+
+  function el(tag, attrs, texto) {
+    const e = document.createElement(tag);
+    for (const k in attrs || {}) e.setAttribute(k, attrs[k]);
+    if (texto) e.textContent = texto;
+    return e;
+  }
+
+  const lista = document.getElementById("unidades");
+  for (const u of UNIDADES) {
+    const cartao = el("article", { class: "unidade" });
+    if (u.foto) {
+      const img = el("img", { class: "fachada", src: u.foto, alt: "Fachada da " + u.nome, loading: "lazy" });
+      if (u.posicaoFoto) img.style.objectPosition = u.posicaoFoto;
+      // se o arquivo da foto não existir, mostra o aviso no lugar
+      img.addEventListener("error", () => img.replaceWith(el("div", { class: "sem-foto" }, "Foto da fachada em breve")));
+      cartao.append(img);
+    } else {
+      cartao.append(el("div", { class: "sem-foto" }, "Foto da fachada em breve"));
+    }
+    const corpo = el("div", { class: "unidade-corpo" });
+    corpo.append(el("h2", null, u.nome));
+    corpo.append(el("address", null, u.endereco));
+    corpo.append(el("p", { class: "telefone" }, formatarTelefone(u.telefone)));
+
+    const acoes = el("div", { class: "acoes" });
+    if (u.whatsapp) {
+      acoes.append(el("a", { class: "acao whatsapp", href: "https://wa.me/55" + u.telefone + (u.mensagem ? "?text=" + encodeURIComponent(u.mensagem) : ""), target: "_blank", rel: "noopener" }, "Chamar no WhatsApp"));
+    }
+    acoes.append(el("a", { class: "acao", href: "tel:+55" + u.telefone }, "Ligar"));
+    acoes.append(el("a", {
+      class: "acao",
+      href: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(u.endereco),
+      target: "_blank", rel: "noopener"
+    }, "Como chegar"));
+    corpo.append(acoes);
+    cartao.append(corpo);
+    lista.append(cartao);
+  }
+
+  const botao = document.getElementById("botao-unidades");
+  botao.addEventListener("click", () => {
+    const abrir = lista.hidden;
+    lista.hidden = !abrir;
+    botao.setAttribute("aria-expanded", String(abrir));
+  });
+</script>
+</body>
+</html>
